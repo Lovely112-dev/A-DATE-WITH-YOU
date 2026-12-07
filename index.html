@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170d18">
+<title>A DATE WITH YOU 😍❤️</title>
+<style>
+:root{--bg:#170d18;--panel:#241526;--pink:#ff79a9;--rose:#ffb4cb;--cream:#fff2f5;--muted:#d9bac7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#663047 0%,transparent 52%),var(--bg);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,560px)}.card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,180,203,.2);border-radius:28px;padding:clamp(24px,6vw,42px);box-shadow:0 24px 80px #0007;backdrop-filter:blur(12px)}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;color:var(--rose);font-weight:750}.heart{font-size:3.4rem;filter:drop-shadow(0 8px 18px #ff79a955);margin:10px 0}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.04;margin:10px 0 14px;letter-spacing:-.045em}p{color:var(--muted);line-height:1.6}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+button,.choice{border:0;border-radius:999px;padding:14px 23px;font:inherit;font-weight:750;cursor:pointer;transition:transform .18s,background .18s}
+.primary{background:linear-gradient(135deg,var(--pink),#ff9cba);color:#351321;box-shadow:0 9px 25px #ff79a944}.secondary{background:#ffffff12;color:var(--cream);border:1px solid #ffffff28}
+button:active{transform:scale(.97)}.hidden{display:none!important}.step{animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.choice{border:1px solid #ffffff25;background:#ffffff0b;color:var(--cream);border-radius:16px;padding:16px;text-align:left}.choice.selected{border-color:var(--pink);background:#ff79a922;box-shadow:inset 0 0 0 1px var(--pink)}
+label{display:block;color:var(--rose);font-size:.9rem;font-weight:700;margin:18px 0 8px}input,select,textarea{width:100%;padding:14px 15px;border-radius:14px;border:1px solid #ffffff30;background:#160e19;color:var(--cream);font:inherit;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:2px}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:25px}.nav button{flex:1}.progress{height:4px;background:#ffffff18;border-radius:9px;margin:0 0 24px;overflow:hidden}.bar{height:100%;width:25%;background:var(--pink);transition:width .25s}
+.note{font-size:.82rem;color:#c9a9b7;margin-top:24px}.summary{background:#ffffff0b;border:1px solid #ffffff20;padding:18px;border-radius:18px;text-align:left;margin:20px 0}.summary p{margin:7px 0}.tiny{font-size:.78rem;color:#c9a9b7}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.card{padding:24px 20px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card step" id="intro">
+<div class="eyebrow">A little question for you</div><div class="heart">💌</div>
+<h1>A DATE WITH YOU 😍❤️</h1>
+<p>I have something special in mind… and it would be even better with you there.</p>
+<h2 style="font-size:1.25rem;margin-top:26px">Will you go on a date with me? 🥹</h2>
+<div class="actions"><button class="primary" id="yes">YES! ❤️</button><button class="secondary" id="no">No 🙈</button></div>
+<p class="tiny" id="tease" aria-live="polite"></p>
+<p class="note">Made with a little courage and a lot of ❤️</p>
+</section>
+<section class="card hidden" id="planner">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="step1" class="step">
+<div class="eyebrow">Step 1 of 4</div><h1>When are you free? 📅</h1><p>Pick a day that works for you.</p>
+<label for="date">Your date</label><input type="date" id="date">
+</div>
+<div id="step2" class="step hidden">
+<div class="eyebrow">Step 2 of 4</div><h1>What time suits you? ⏰</h1><p>Choose a time that feels right.</p>
+<label for="time">Preferred time</label><input type="time" id="time" value="18:00">
+</div>
+<div id="step3" class="step hidden">
+<div class="eyebrow">Step 3 of 4</div><h1>What's the vibe? 🍓</h1><p>Pick the kind of date you'd enjoy.</p>
+<div class="grid" id="activities">
+<button class="choice" data-value="Dinner 🍽️">🍽️ <b>Dinner date</b><br><span class="tiny">A lovely meal together</span></button>
+<button class="choice" data-value="Go to the mall 🛍️">🛍️ <b>Mall date</b><br><span class="tiny">Browse shops, snacks and fun</span></button>
+<button class="choice" data-value="Movie night 🎬">🎬 <b>Movie night</b><br><span class="tiny">Cinema, popcorn and cuddles</span></button>
+<button class="choice" data-value="Coffee & dessert ☕">☕ <b>Coffee & dessert</b><br><span class="tiny">Sweet treats and chats</span></button>
+<button class="choice" data-value="Ice cream date 🍦">🍦 <b>Ice cream date</b><br><span class="tiny">A sweet little outing</span></button>
+<button class="choice" data-value="Picnic in the park 🧺">🧺 <b>Park picnic</b><br><span class="tiny">Fresh air and good company</span></button>
+<button class="choice" data-value="Beach or waterfront walk 🌊">🌊 <b>Beach / waterfront</b><br><span class="tiny">A peaceful walk together</span></button>
+<button class="choice" data-value="Sunset viewpoint 🌅">🌅 <b>Watch the sunset</b><br><span class="tiny">A beautiful view and a moment</span></button>
+<button class="choice" data-value="Visit a museum or gallery 🖼️">🖼️ <b>Museum / gallery</b><br><span class="tiny">Explore something interesting</span></button>
+<button class="choice" data-value="Live music or a show 🎶">🎶 <b>Live music / show</b><br><span class="tiny">Enjoy a performance together</span></button>
+<button class="choice" data-value="Try a new restaurant 🍜">🍜 <b>Try somewhere new</b><br><span class="tiny">Taste something different</span></button>
+<button class="choice" data-value="Take cute photos together 📸">📸 <b>Photo date</b><br><span class="tiny">Make some memories</span></button>
+<button class="choice" data-value="Surprise me 🎁">🎁 <b>Surprise me</b><br><span class="tiny">I'll leave it to you</span></button>
+</div>
+</div>
+<div id="step4" class="step hidden">
+<div class="eyebrow">Step 4 of 4</div><h1>One last thing… 💗</h1><p>Anything you'd like me to know?</p>
+<label for="message">Your note (optional)</label><textarea id="message" rows="3" placeholder="Any requests, allergies, or little ideas…"></textarea>
+</div>
+<div class="nav"><button class="secondary" id="back">Back</button><button class="primary" id="next">Next →</button></div>
+</section>
+<section class="card hidden step" id="done">
+<div class="heart">🥰</div><div class="eyebrow">It's a date!</div><h1>Can't wait to see you. ❤️</h1><p>Here's what you've picked:</p>
+<div class="summary" id="summary"></div>
+<p class="tiny">This page doesn't send your choices anywhere. Take a screenshot or use the button below to share the plan.</p>
+<div class="actions"><button class="primary" id="share">Share our date 💌</button><button class="secondary" id="restart">Start again</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const intro=$('intro'),planner=$('planner'),done=$('done');
+let current=1,activity='';
+$('yes').onclick=()=>{intro.classList.add('hidden');planner.classList.remove('hidden')};
+let noCount=0;
+$('no').onpointerenter=()=>{noCount++;$('tease').textContent=['Are you sure? 🥺','That button is getting shy… 😅','I’ll take that as a maybe! 💗'][Math.min(noCount-1,2)];if(noCount<4){const x=Math.random()*100-50,y=Math.random()*50-25;$('no').style.transform=`translate(${x}px,${y}px)`}};
+$('no').onclick=()=>{$('tease').textContent='No pressure at all ❤️'};
+const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function showStep(){for(let i=1;i<=4;i++){$('step'+i).classList.toggle('hidden',i!==current)}$('bar').style.width=(current*25)+'%';$('back').style.visibility=current===1?'hidden':'visible';$('next').textContent=current===4?'Confirm date ❤️':'Next →'}
+$('activities').querySelectorAll('button').forEach(b=>b.onclick=()=>{activity=b.dataset.value;$('activities').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});
+$('back').onclick=()=>{if(current>1){current--;showStep()}};
+$('next').onclick=()=>{if(current===1&&!$('date').value){$('date').focus();return}if(current===2&&!$('time').value){$('time').focus();return}if(current===3&&!activity){$('activities').scrollIntoView({behavior:'smooth'});return}if(current<4){current++;showStep();return}const d=new Date($('date').value+'T00:00:00');const dateText=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('summary').innerHTML=`<p><b>📅 Date:</b> ${dateText}</p><p><b>⏰ Time:</b> ${$('time').value}</p><p><b>✨ Plan:</b> ${activity}</p><p><b>💬 Note:</b> ${escapeHtml($('message').value)||'None'}</p>`;planner.classList.add('hidden');done.classList.remove('hidden')};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('share').onclick=async()=>{const text=`A DATE WITH YOU 😍❤️\n${$('summary').innerText}`;if(navigator.share){try{await navigator.share({title:'A date with you ❤️',text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);$('share').textContent='Copied! ❤️'}};
+$('restart').onclick=()=>{current=1;activity='';$('date').value='';$('time').value='18:00';$('message').value='';$('activities').querySelectorAll('button').forEach(x=>x.classList.remove('selected'));done.classList.add('hidden');planner.classList.add('hidden');intro.classList.remove('hidden');$('no').style.transform='';$('tease').textContent='';showStep()};
+showStep();
+</script>
+</body>
+</html>
